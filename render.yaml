@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: toolfence
+    runtime: node
+    env: node
+    # Single Render Web Service: the Express backend serves both the API and the
+    # React production build (dist/). No separate frontend service required.
+    buildCommand: "npm install --legacy-peer-deps && npm run build"
+    startCommand: "npm start"
+    # Production binds to all interfaces on Render's PORT.
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TOOLFENCE_BIND_HOST
+        value: 0.0.0.0
+      - key: TOOLFENCE_DB_PATH
+        value: /var/data/toolfence.sqlite
+      - key: TOOLFENCE_CORS_ORIGINS
+        value: https://toolfence.onrender.com,http://localhost:3000
+      - key: TOOLFENCE_TRUST_PROXY
+        value: "true"
+      # Secrets — configure these in the Render dashboard (never in GitHub):
+      - key: TOOLFENCE_ENCRYPTION_KEY
+        sync: false
+      - key: TOOLFENCE_SESSION_SECRET
+        sync: false
+      - key: TOOLFENCE_COMMANDER_PASSWORD
+        sync: false
+    # Persistent disk for SQLite so data survives restarts/redeploys.
+    disk:
+      name: toolfence-data
+      mountPath: /var/data
+      sizeGB: 1
+    healthCheckPath: /api/health
+    # Allow Render to assign PORT automatically; server.ts uses process.env.PORT.

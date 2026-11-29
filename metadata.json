@@ -1,0 +1,6 @@
+{
+  "name": "ToolFence — Guard Your AI Village",
+  "description": "AI Runtime Security Gateway that intercepts, evaluates, and enforces policies on autonomous AI agent tool calls before execution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

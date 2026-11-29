@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.env*
+!.env.example
+data/
+# Local databases and AI Studio temp files
+backend/toolfence_fastapi.db
+.aistudio/
+
